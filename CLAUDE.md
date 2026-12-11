@@ -57,6 +57,17 @@ cd vendor-integration/ocr-service/frontend
 npm install && npm run dev
 ```
 
+### Deployment (Vercel, CI/CD)
+
+`vercel.json` deploys the repo as one Vercel project with two [services](https://vercel.com/docs/services):
+`frontend/` (Next.js) and `backend/` (Spring Boot, built from `backend/Dockerfile.vercel` on the container runtime).
+`/api/*` goes to the backend, except the Next.js routes `/api/assist`, `/api/semantic` and `/api/docs`.
+Pushes to `main` deploy to production and pull requests get preview deployments via the Vercel Git integration.
+`.github/workflows/ci.yml` builds both apps and boots the backend on an empty DB on every push and PR.
+
+On Vercel the backend uses an H2 database in `/tmp`, re-seeded on every cold start, so data does not persist.
+For persistent data set `SPRING_PROFILES_ACTIVE=postgres` and `DB_HOST`/`DB_PORT`/`DB_NAME`/`DB_USERNAME`/`DB_PASSWORD`, and set `JWT_SECRET`.
+
 ---
 
 ## Architecture

@@ -1,8 +1,0 @@
-{
-  "/login/page": "app/login/page.js",
-  "/org/structure/page": "app/org/structure/page.js",
-  "/admin/organisation/page": "app/admin/organisation/page.js",
-  "/page": "app/page.js",
-  "/inventory/page": "app/inventory/page.js",
-  "/requisitions/page": "app/requisitions/page.js"
-}

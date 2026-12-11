@@ -14,5 +14,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_vendor_inbox_po_vendor
   ON vendor_inbox_events(po_id, vendor_id);
 
 ALTER TABLE vendor_inbox_events
-  ADD CONSTRAINT fk_vie_po     FOREIGN KEY (po_id)     REFERENCES purchase_orders(id),
+  ADD CONSTRAINT fk_vie_po     FOREIGN KEY (po_id)     REFERENCES purchase_orders(id);
+
+ALTER TABLE vendor_inbox_events
   ADD CONSTRAINT fk_vie_vendor FOREIGN KEY (vendor_id) REFERENCES vendors(id);
